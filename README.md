@@ -89,6 +89,6 @@ curl -X POST http://127.0.0.1:8000/api/webhooks/instagram -H "Content-Type: appl
 - [Mini PRD](docs/mini-prd.md)
 - [Evaluation report](eval/results/report.md), [structured JSON](eval/results/metrics.json), [synthetic dataset](eval/dataset.json)
 - [Reflection](docs/reflection.md)
-- [Demo walkthrough](docs/demo.md)
+- [Demo walkthrough](docs/demo.md) and [3:30 captioned API demo video](https://github.com/harshita-phulwani/leadflow-ai/raw/refs/heads/main/docs/leadflow-demo.mp4) (actual local API responses; offline mode and simulated delivery)
 
 **AI assistance disclosure:** ChatGPT/Codex assisted with architecture, coding, synthetic dataset, tests, documentation and debugging. This is an AI-assisted prototype; the candidate must personally review the implementation and be able to explain it. The submission should disclose AI assistance as required by the brief.
