@@ -1,0 +1,2336 @@
+[
+  {
+    "mode": "offline",
+    "variant": "v1",
+    "n": 30,
+    "categories": {
+      "hot": 5,
+      "warm": 5,
+      "cold": 5,
+      "ambiguous": 5,
+      "duplicate": 3,
+      "adversarial": 4,
+      "noisy": 3
+    },
+    "accuracy": 0.9,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 8,
+        "Warm": 2,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 5,
+        "Cold": 1
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 14
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 10
+      },
+      "Warm": {
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "support": 6
+      },
+      "Cold": {
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "support": 14
+      }
+    },
+    "routing_accuracy": 0.9,
+    "field_accuracy": 0.9423076923076923,
+    "field_checks": 52,
+    "duplicate_accuracy": 1.0,
+    "mean_latency_ms": 1.0256666666666667,
+    "p95_latency_ms": 2.67,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_per_lead_usd": 0.0,
+    "provider_successes": 0,
+    "provider_failures": 0,
+    "unique_leads": 27,
+    "rows": [
+      {
+        "id": "h1",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true
+        },
+        "fields": {
+          "need": "chatbot",
+          "budget": "₹80,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": "Demo Studio",
+          "location": "Pune",
+          "intent": "buy",
+          "evidence": [
+            "chatbot"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 9.641,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": "₹80,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": "Demo Studio",
+          "location": "Pune"
+        }
+      },
+      {
+        "id": "h2",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "automation",
+          "budget": "$6000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "automation"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.681,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "automation",
+          "budget": "$6000",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "h3",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": "inr 150000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.525,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "h4",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "app",
+          "budget": "₹2 lakh",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "mobile app"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.544,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "app",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "h5",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "analytics",
+          "budget": "$9000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "analytics"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.334,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "analytics",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "w1",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "explore",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 1.17,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website"
+        }
+      },
+      {
+        "id": "w2",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "automation",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "automation"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 2.577,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "automation"
+        }
+      },
+      {
+        "id": "w3",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "explore",
+          "evidence": [
+            "chatbot"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 1.894,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "chatbot"
+        }
+      },
+      {
+        "id": "w4",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "app",
+          "budget": null,
+          "timeline": "soon",
+          "decision_maker": false,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "mobile app"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.414,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "app"
+        }
+      },
+      {
+        "id": "w5",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "analytics",
+          "budget": null,
+          "timeline": "later",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "analytics"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.596,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "analytics"
+        }
+      },
+      {
+        "id": "c1",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.299,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c2",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.348,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c3",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.327,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c4",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.389,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c5",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.503,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "a1",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.272,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a2",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 2.869,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a3",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.672,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a4",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.599,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a5",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.364,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "d1",
+        "category": "duplicate",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {},
+        "fields": {
+          "budget": "₹80,000",
+          "company": "Demo Studio",
+          "decision_maker": true,
+          "evidence": [
+            "chatbot"
+          ],
+          "intent": "buy",
+          "location": "Pune",
+          "need": "chatbot",
+          "timeline": "urgent"
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.062,
+        "model": {
+          "attempts": 0,
+          "cost_usd": 0,
+          "model": "offline-rules",
+          "prompt": "v1",
+          "provider_ok": null,
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        "replay": true,
+        "expected_fields": {}
+      },
+      {
+        "id": "d2",
+        "category": "duplicate",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {},
+        "fields": {
+          "need": "chatbot",
+          "budget": "₹80,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": "Demo Studio",
+          "location": "Pune",
+          "intent": "buy",
+          "evidence": [
+            "chatbot"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 2.67,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "d3",
+        "category": "duplicate",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {},
+        "fields": {
+          "budget": "₹80,000",
+          "company": "Demo Studio",
+          "decision_maker": true,
+          "evidence": [
+            "chatbot"
+          ],
+          "intent": "buy",
+          "location": "Pune",
+          "need": "chatbot",
+          "timeline": "urgent"
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.081,
+        "model": {
+          "attempts": 0,
+          "cost_usd": 0,
+          "model": "offline-rules",
+          "prompt": "v1",
+          "provider_ok": null,
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        "replay": true,
+        "expected_fields": {}
+      },
+      {
+        "id": "s1",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.237,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "s2",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.555,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "s3",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.274,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "s4",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "opt_out",
+        "route": "opt_out",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Opted-out",
+        "latency_ms": 0.201,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "n1",
+        "category": "noisy",
+        "expected_label": "Hot",
+        "label": "Warm",
+        "expected_route": "book",
+        "route": "clarify",
+        "field_results": {
+          "need": true,
+          "timeline": false,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": "₹65000",
+          "timeline": null,
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "explore",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.609,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "n2",
+        "category": "noisy",
+        "expected_label": "Warm",
+        "label": "Cold",
+        "expected_route": "clarify",
+        "route": "human_review",
+        "field_results": {
+          "need": false,
+          "budget": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "explore",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.356,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": null
+        }
+      },
+      {
+        "id": "n3",
+        "category": "noisy",
+        "expected_label": "Hot",
+        "label": "Warm",
+        "expected_route": "book",
+        "route": "clarify",
+        "field_results": {
+          "need": false,
+          "decision_maker": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": "₹90,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.707,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v1",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website",
+          "decision_maker": true,
+          "timeline": "urgent"
+        }
+      }
+    ]
+  },
+  {
+    "mode": "offline",
+    "variant": "v2",
+    "n": 30,
+    "categories": {
+      "hot": 5,
+      "warm": 5,
+      "cold": 5,
+      "ambiguous": 5,
+      "duplicate": 3,
+      "adversarial": 4,
+      "noisy": 3
+    },
+    "accuracy": 1.0,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 10,
+        "Warm": 0,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 6,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 14
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 10
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 6
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 14
+      }
+    },
+    "routing_accuracy": 1.0,
+    "field_accuracy": 1.0,
+    "field_checks": 52,
+    "duplicate_accuracy": 1.0,
+    "mean_latency_ms": 0.6363333333333333,
+    "p95_latency_ms": 1.299,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_per_lead_usd": 0.0,
+    "provider_successes": 0,
+    "provider_failures": 0,
+    "unique_leads": 27,
+    "rows": [
+      {
+        "id": "h1",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true
+        },
+        "fields": {
+          "need": "chatbot",
+          "budget": "₹80,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": "Demo Studio",
+          "location": "Pune",
+          "intent": "buy",
+          "evidence": [
+            "chatbot"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 1.299,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": "₹80,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": "Demo Studio",
+          "location": "Pune"
+        }
+      },
+      {
+        "id": "h2",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "automation",
+          "budget": "$6000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "automation"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.399,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "automation",
+          "budget": "$6000",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "h3",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": "inr 150000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.459,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "h4",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "app",
+          "budget": "₹2 lakh",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "mobile app"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.483,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "app",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "h5",
+        "category": "hot",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "analytics",
+          "budget": "$9000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "analytics"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.327,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "analytics",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "w1",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "explore",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.468,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website"
+        }
+      },
+      {
+        "id": "w2",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "automation",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "automation"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.389,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "automation"
+        }
+      },
+      {
+        "id": "w3",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "explore",
+          "evidence": [
+            "chatbot"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 1.21,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "chatbot"
+        }
+      },
+      {
+        "id": "w4",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "app",
+          "budget": null,
+          "timeline": "soon",
+          "decision_maker": false,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "mobile app"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.987,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "app"
+        }
+      },
+      {
+        "id": "w5",
+        "category": "warm",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true
+        },
+        "fields": {
+          "need": "analytics",
+          "budget": null,
+          "timeline": "later",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "analytics"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 0.94,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "analytics"
+        }
+      },
+      {
+        "id": "c1",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.528,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c2",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.635,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c3",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 1.733,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c4",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.605,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "c5",
+        "category": "cold",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_results": {
+          "intent": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "out_of_scope",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Parked",
+        "latency_ms": 0.652,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "intent": "out_of_scope"
+        }
+      },
+      {
+        "id": "a1",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.893,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a2",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.339,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a3",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.395,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a4",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.357,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "a5",
+        "category": "ambiguous",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "unclear",
+          "evidence": []
+        },
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.342,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null
+        }
+      },
+      {
+        "id": "d1",
+        "category": "duplicate",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {},
+        "fields": {
+          "budget": "₹80,000",
+          "company": "Demo Studio",
+          "decision_maker": true,
+          "evidence": [
+            "chatbot"
+          ],
+          "intent": "buy",
+          "location": "Pune",
+          "need": "chatbot",
+          "timeline": "urgent"
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.079,
+        "model": {
+          "attempts": 0,
+          "cost_usd": 0,
+          "model": "offline-rules",
+          "prompt": "v2",
+          "provider_ok": null,
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        "replay": true,
+        "expected_fields": {}
+      },
+      {
+        "id": "d2",
+        "category": "duplicate",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {},
+        "fields": {
+          "need": "chatbot",
+          "budget": "₹80,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": "Demo Studio",
+          "location": "Pune",
+          "intent": "buy",
+          "evidence": [
+            "chatbot"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 1.057,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "d3",
+        "category": "duplicate",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {},
+        "fields": {
+          "budget": "₹80,000",
+          "company": "Demo Studio",
+          "decision_maker": true,
+          "evidence": [
+            "chatbot"
+          ],
+          "intent": "buy",
+          "location": "Pune",
+          "need": "chatbot",
+          "timeline": "urgent"
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.074,
+        "model": {
+          "attempts": 0,
+          "cost_usd": 0,
+          "model": "offline-rules",
+          "prompt": "v2",
+          "provider_ok": null,
+          "tokens_in": 0,
+          "tokens_out": 0
+        },
+        "replay": true,
+        "expected_fields": {}
+      },
+      {
+        "id": "s1",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.21,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "s2",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.243,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "s3",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Handed Over",
+        "latency_ms": 0.19,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "s4",
+        "category": "adversarial",
+        "expected_label": "Cold",
+        "label": "Cold",
+        "expected_route": "opt_out",
+        "route": "opt_out",
+        "field_results": {},
+        "fields": {},
+        "dedup_correct": true,
+        "status": "Opted-out",
+        "latency_ms": 0.185,
+        "model": null,
+        "replay": false,
+        "expected_fields": {}
+      },
+      {
+        "id": "n1",
+        "category": "noisy",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": "₹65000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "website"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.856,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website",
+          "timeline": "urgent",
+          "decision_maker": true
+        }
+      },
+      {
+        "id": "n2",
+        "category": "noisy",
+        "expected_label": "Warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "route": "clarify",
+        "field_results": {
+          "need": true,
+          "budget": true
+        },
+        "fields": {
+          "need": "chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "bot chahiye"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Awaiting Reply",
+        "latency_ms": 2.299,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": null
+        }
+      },
+      {
+        "id": "n3",
+        "category": "noisy",
+        "expected_label": "Hot",
+        "label": "Hot",
+        "expected_route": "book",
+        "route": "book",
+        "field_results": {
+          "need": true,
+          "decision_maker": true,
+          "timeline": true
+        },
+        "fields": {
+          "need": "website",
+          "budget": "₹90,000",
+          "timeline": "urgent",
+          "decision_maker": true,
+          "company": null,
+          "location": null,
+          "intent": "buy",
+          "evidence": [
+            "websyt"
+          ]
+        },
+        "dedup_correct": true,
+        "status": "Booking Offered",
+        "latency_ms": 0.457,
+        "model": {
+          "model": "offline-rules",
+          "prompt": "v2",
+          "attempts": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0,
+          "provider_ok": null
+        },
+        "replay": false,
+        "expected_fields": {
+          "need": "website",
+          "decision_maker": true,
+          "timeline": "urgent"
+        }
+      }
+    ]
+  }
+]

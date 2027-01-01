@@ -1,0 +1,27 @@
+name: Live LLM evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Groq model ID
+        default: openai/gpt-oss-20b
+        required: true
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: https://api.groq.com/openai/v1
+      LLM_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m eval.run --mode llm --output eval/live-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-llm-evaluation
+          path: eval/live-results/

@@ -1,123 +1,94 @@
 # LeadFlow AI
 
-A local-first, agentic lead capture and qualification prototype for a technology-services business. Instagram-style and website-style webhook payloads become one CRM record; validated extraction informs a deterministic scoring and routing policy. All outbound messages and meeting slots are **simulated**, not sent to real people.
+A local-first agentic lead automation workflow for a technology-services business. Simulated Instagram DMs and website webhooks enter one CRM, an extraction agent returns structured facts, deterministic policy scores and routes, and an auditable simulator handles follow-ups or human review.
 
-## Run locally
-
-Python 3.11+ and a virtual environment:
-
+## Quick start
+Python 3.11+:
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn leadflow.api:app --host 127.0.0.1 --port 8000
 ```
+Open [dashboard](http://127.0.0.1:8000) or [Swagger API](http://127.0.0.1:8000/docs). Presets exercise Hot, Warm, Cold, adversarial and opt-out cases. Choose a simulated consultation slot and inspect the audit trail; replay the last event to verify idempotency.
 
-Open http://127.0.0.1:8000 for the demo dashboard and http://127.0.0.1:8000/docs for interactive API docs. Pick a sample and process it; inspect the CRM, activity, and simulated delivery. Hot leads can choose a simulated meeting slot. No credentials are needed in offline baseline mode.
-
-### Enable actual LLM extraction
-
-The default offline mode is a deterministic baseline, **not an LLM**. To use the versioned, schema-validated LLM prompts, export an OpenAI-compatible API key and endpoint. Do not commit secrets or submit real customer data.
-
+## Real LLM, free-tier option
+The default **offline baseline is deterministic, not an LLM**. The real extraction adapter supports OpenAI-compatible models and validates JSON with Pydantic, repairs malformed output, and falls back to human review after bounded retries. For Groq (developer free tier subject to model availability and rate limits):
 ```bash
 export LEADFLOW_MODE=llm
-export LLM_API_KEY='your-key-set-locally'
-export LLM_BASE_URL=https://api.openai.com/v1
-export LLM_MODEL=gpt-4.1-mini
-# Optionally configure actual provider prices per million tokens:
-export LLM_INPUT_USD_PER_M='...'
-export LLM_OUTPUT_USD_PER_M='...'
+export LLM_BASE_URL=https://api.groq.com/openai/v1
+export LLM_MODEL=openai/gpt-oss-20b
+export LLM_API_KEY='YOUR_KEY_FROM_GROQ'
 uvicorn leadflow.api:app --host 127.0.0.1 --port 8000
 ```
+Use your own key from [Groq Console](https://console.groq.com/keys). Never put keys in source code. The API key should only be set in the environment or a GitHub Actions repository secret. To choose a different compatible model, change endpoint and model. Optional prices `LLM_INPUT_USD_PER_M` and `LLM_OUTPUT_USD_PER_M` yield token-based cost; when absent cost is reported unknown, not invented. See [Groq JSON output docs](https://console.groq.com/docs/structured-outputs).
 
-The actual provider and model are configurable. The project has not yet been verified against a live provider; the retry and validation flow is exercised by mocked-provider tests. Never use demo credentials or real data in a public environment.
-
-## Evaluate and test
-
+## Evaluation and testing
 ```bash
-python -m unittest discover -s tests -v
+LEADFLOW_DB=:memory: python -m unittest discover -s tests -v
 python -m eval.run --mode offline --output eval/results
-# After setting a valid API key and model:
-python -m eval.run --mode llm --output eval/live-results
+python -m eval.run --mode llm --output eval/live-results # after setting key
 ```
+The labelled 30-case dataset qualifies Hot/Warm/Cold, ambiguous, duplicate/replay, adverse, and noisy leads. Reports include accuracy, per-class precision/recall, confusion matrix, field and routing accuracy, duplicate correctness, latency and cost. The two versioned prompts are used in live mode; **the committed offline results compare two deterministic baseline variants**, not actual model performance. Mocked tests prove repair and timeout handling. A live comparison requires a valid provider key and quota; no fake model measurements. In GitHub Actions, run the **Live LLM evaluation** workflow after adding repository secret `LLM_API_KEY`. It uploads actual JSON/report artifacts.
 
-The evaluator replays 30 labelled synthetic payloads into a fresh CRM per variant. It measures score and routing accuracy, per-class precision/recall and confusion matrix, field extraction, dedup/replay handling, latency, token use and configured actual cost. Results in `eval/results` are an honest **offline** baseline; live prompt comparison must be run before claiming LLM metrics. Variant v2 in offline mode adds typo/Hinglish support. Evaluation data is intentionally small and used during development, so its scores are not a claim of generalization.
-
-## How it works
-
+## Architecture
 ```mermaid
-flowchart TD
-  IG["Instagram-style webhook"] --> N["Validate & normalize"]
-  WEB["Website form webhook"] --> N
-  N --> D["CRM identity resolution & idempotency"]
-  D --> R{"Opt-out / sensitive / injection?"}
-  R -->|Opt-out| X["Opted-out; suppress all messaging"]
-  R -->|Sensitive or injection| H["Human review; no automated contact"]
-  R -->|Safe| A["Schema-validated LLM extraction"]
-  A -->|Retry exhausted| Q["Error queue + human review"]
-  A -->|Valid grounded facts| P["Deterministic score & finite-state policy"]
-  P -->|Hot| B["Approved demo slot request"]
-  P -->|Warm missing data| C["Ask up to 2 questions"]
-  P -->|Warm complete| F["Template follow-up"]
-  P -->|Cold| K["Park"]
-  P -->|Low confidence| H
-  B --> M["Simulated Teams / Meet booking"]
-  C -->|No reply after 24h| K
-  D --> S["SQLite CRM + masked activity log"]
-  P --> S
-  M --> S
-  F --> S
-  H --> S
-  Q --> S
+flowchart LR
+  IG[Instagram DM webhook] --> N[Normalize and validate]
+  W[Website form webhook] --> N
+  N --> D[Identity resolution and event idempotency]
+  D --> G{Guardrail}
+  G -->|Opt-out| O[Suppress contact]
+  G -->|Sensitive or injection| H[Human review]
+  G -->|Safe| A[Schema-validated extraction]
+  A -->|Retries exhausted| E[Error queue]
+  E --> H
+  A -->|Validated facts| S[Score and transition policy]
+  S -->|Hot| B[Offer simulated Meet slots]
+  S -->|Warm| Q[Clarify or follow up]
+  S -->|Cold| P[Park]
+  S -->|Low confidence| H
+  B --> M[Simulated meeting choice]
+  Q -->|No reply after 24h| P
+  O & H & M & P --> CRM[(SQLite CRM and masked audit)]
 ```
 
-### Design decisions
+## Decisions and assumptions
+- FastAPI and Pydantic make API and output boundaries explicit; SQLite is accepted in the assignment and enables transactional local storage. A real production deployment would use managed PostgreSQL/Supabase and authentication.
+- AI only extracts. Scoring weights, valid status transitions, safety checks, opt-out, message cap, approved templates, booking slots and actions are code-controlled.
+- Identity links normalized email, phone, or Instagram handle. Indian 10-digit phone input defaults to +91; use international digits elsewhere. Cross-channel dedup requires a shared identity; ambiguous collisions go to human review. Event IDs are namespaced by source and their payload hashes checked on replay.
+- Two automated messages maximum per person, at most two clarification questions. Repeated booking offers are suppressed. Unanswered clarification can be parked after 24 hours using the maintenance endpoint. The prototype does not automatically deliver messages or schedule background jobs.
+- All leads have scores and reasons, even blocked safety cases. High-confidence, fully qualified hot leads go to simulated booking. Confidence is a completeness heuristic, not calibrated probability.
+- Only synthetic data in public artifacts. Model sees masked message. Logs mask common email, phone and handle patterns; not exhaustive PII detection. A public production CRM requires authentication, access controls and retention.
+- SQLite errors are retried three times; an unavailable DB writes a compact event-hash dead-letter file. Malformed output/timeout retries and simulated delivery failure lead to human review. No external side effects occur in the transaction.
+- Real delivery/booking intentionally simulated to avoid false claims, spam and calendar credentials. UI is local by default; Vercel with ephemeral SQLite alone would not be durable, so the local demo video fulfills the assignment's deployment-or-video option. See [deployment note](docs/deployment.md).
+- No secrets included in code or dataset.
 
-- FastAPI is a small typed webhook/API layer; Pydantic enforces schema contracts. SQLite demonstrates durable relational state, constraints, atomic simulated outbox changes and easy local reproducibility. A production version would use managed PostgreSQL/Supabase and separate workers.
-- An LLM extracts only facts grounded in the message, not the score, transitions, or external action. Deterministic scoring and guardrails keep business rules outside the prompt.
-- Identity: casefolded email, international phone or Instagram handle; cross-source linking requires at least one shared identity. Ambiguous identity collisions are manually reviewed, not automatically merged. A repeated event ID replays the recorded result; same ID with changed payload is rejected. No external delivery happens outside the DB state machine in the prototype.
-- At most two simulated outbound messages per lead and two questions per clarification. An unanswered clarification can be parked after 24h through `POST /api/maintenance/expire`. Opt-out is permanent in this prototype.
-- Hot leads have buying intent, known need, budget, decision-maker, near-term timeline and reachable contact. Urgent but incomplete prospects stay warm and are asked for clarification or routed to human review. Explicit low-confidence, sensitive or adversarial cases do not trigger automatic contact.
-- Business constraints are conservative: real provider calls need configurable API credentials; actual delivery and calendar integrations are not included. No claims of real meeting availability, prices or commitments. Approved template text does not include arbitrary lead messages.
-- Input and model-derived facts are stored for CRM use; activity logs mask common email/phone/handle formats, but this is not comprehensive PII detection. The dashboard should only be run locally with synthetic data.
-- The CRM is transactional. Retries are bounded, extraction failures go to review, delivery failures write an error queue, and unavailable SQLite produces a compact local dead-letter hash. The demonstration's synchronous extraction transaction trades throughput for simplicity; production should move network calls to a durable job queue and use a transactional outbox with idempotent downstream delivery.
-- The confidence value is a heuristic completeness score, **not** a calibrated probability. A larger holdout dataset and human outcome feedback are necessary for calibration.
-
-## API examples
+## API
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/webhooks/website | website payload |
+| POST | /api/webhooks/instagram | Instagram payload |
+| GET | /api/leads | CRM list |
+| GET | /api/leads/{lead_id} | history, outbox, bookings |
+| POST | /api/leads/{lead_id}/book | choose demo slot |
+| POST | /api/leads/{lead_id}/close | validate closing transition |
+| POST | /api/maintenance/expire | expire unanswered clarifications |
+| GET | /api/errors | error queue |
+| GET | /api/meta | active mode/model and policy limits |
 
 ```bash
-curl -X POST http://127.0.0.1:8000/api/webhooks/website \\
-  -H 'Content-Type: application/json' \\
-  -d '{"submission_id":"demo-1","name":"Demo founder","email":"demo@example.test","message":"I am the founder. Need a chatbot, budget $6000, within 7 days."}'
-curl -X POST http://127.0.0.1:8000/api/webhooks/instagram \\
-  -H 'Content-Type: application/json' \\
-  -d '{"event_id":"demo-2","sender":{"username":"demo_account","email":"demo@example.test"},"text":"Need a chatbot"}'
+curl -X POST http://127.0.0.1:8000/api/webhooks/website -H "Content-Type: application/json" -d '{"submission_id":"demo-1","name":"Demo founder","email":"demo@example.test","message":"I am the founder. Need a chatbot, budget $6000, within 7 days."}'
+curl -X POST http://127.0.0.1:8000/api/webhooks/instagram -H "Content-Type: application/json" -d '{"event_id":"demo-2","sender":{"username":"demo_account","email":"demo@example.test"},"text":"Need a chatbot"}'
 ```
-
-| Endpoint | Purpose |
-|---|---|
-| POST /api/webhooks/website | Website-shaped lead |
-| POST /api/webhooks/instagram | Instagram-shaped lead |
-| GET /api/leads | CRM list |
-| GET /api/leads/{lead_id} | Details, audit, outbox, bookings |
-| POST /api/leads/{lead_id}/book | Choose demo slot via body `{"slot":"demo-slot-a"}` |
-| POST /api/leads/{lead_id}/close | Allowed terminal transitions |
-| GET /api/errors | Error queue |
-| POST /api/maintenance/expire | Park unanswered clarifications |
-| GET /api/meta | Model mode, slots, policy limits |
 
 ## Deliverables
-
-- [Workflow architecture](docs/architecture.md)
-- [Prompt pack and schema](docs/prompt-pack.md)
+- [Architecture](docs/architecture.md)
+- [Prompt pack + JSON schema](docs/prompt-pack.md), [schema.json](docs/schema.json)
 - [Scoring rubric](docs/scoring-rubric.md)
 - [Mini PRD](docs/mini-prd.md)
-- [Offline evaluation report](eval/results/report.md) and [raw JSON results](eval/results/metrics.json)
+- [Evaluation report](eval/results/report.md), [structured JSON](eval/results/metrics.json), [synthetic dataset](eval/dataset.json)
 - [Reflection](docs/reflection.md)
-- [Demo walkthrough plan](docs/demo.md)
+- [Demo walkthrough](docs/demo.md)
 
-### Deployment and disclosure
-
-Local dashboard is the working demo; hosting on ephemeral serverless storage without an external CRM is intentionally not claimed. Vercel would require a persistent managed database and authenticated API access, not merely pointing the SQLite app at a serverless filesystem. A demo video is still a required submission artifact.
-
-AI coding assistance: ChatGPT/Codex assisted with the design, implementation, synthetic dataset, tests, documentation, and initial debugging of this prototype. The candidate must personally review the code, run live model evaluation using their key, understand every decision, and disclose the assistance during the assignment submission and walkthrough. No statement of solo authorship or live-provider success is implied.
+**AI assistance disclosure:** ChatGPT/Codex assisted with architecture, coding, synthetic dataset, tests, documentation and debugging. This is an AI-assisted prototype; the candidate must personally review the implementation and be able to explain it. The submission should disclose AI assistance as required by the brief.

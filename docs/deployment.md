@@ -1,0 +1,3 @@
+# Hosting note
+
+This is a local-first FastAPI + SQLite project. SQLite is durable on a local filesystem; Vercel Functions have an ephemeral writable filesystem, so deploying this API unchanged would misrepresent persistence. The assignment allows a deployment **or demo video**; the demo is the safer reproducible delivery without hosting fees. For production, migrate CRM persistence to Supabase Postgres, create authenticated tenant-scoped routes, set API secrets in Vercel project environment variables, configure durable workers and run end-to-end tests. Vercel Hobby and Supabase Free limits and Groq developer plan quotas are subject to provider terms. No real outbound delivery should be enabled until consent/calendar integration is tested.
