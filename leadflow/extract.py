@@ -42,8 +42,11 @@ def extract(message,variant="v2", mode="offline", transport=None):
         messages=[{"role":"system","content":PROMPTS[variant]+"\nJSON schema: "+json.dumps(Facts.model_json_schema())},{"role":"user","content":json.dumps({"lead_message":mask(message)})}]
         for attempt in range(1,4):
             try:
-                with httpx.Client(timeout=12,transport=transport) as client:
-                    res=client.post(base+"/chat/completions",headers={"Authorization":"Bearer "+key},json={"model":model,"messages":messages,"response_format":{"type":"json_object"},"temperature":0,"max_completion_tokens":800})
+                with httpx.Client(timeout=float(os.getenv("LLM_TIMEOUT_SEC","12")),transport=transport) as client:
+                    fmt={"type":"json_object"}
+                    if os.getenv("LLM_SCHEMA_MODE")=="strict":
+                        fmt={"type":"json_schema","json_schema":{"name":"lead_facts","schema":Facts.model_json_schema(),"strict":True}}
+                    res=client.post(base+"/chat/completions",headers={"Authorization":"Bearer "+key},json={"model":model,"messages":messages,"response_format":fmt,"temperature":0,"max_completion_tokens":int(os.getenv("LLM_MAX_TOKENS","800"))})
                     res.raise_for_status(); body=res.json()
                 usage=body.get("usage",{}); tokens_in+=usage.get("prompt_tokens",0); tokens_out+=usage.get("completion_tokens",0)
                 raw=body["choices"][0]["message"]["content"]
