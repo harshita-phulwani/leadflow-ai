@@ -1,0 +1,43 @@
+name: Key-free Ollama evaluation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ollama-eval.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LLM_BASE_URL: http://127.0.0.1:11434/v1
+      LLM_API_KEY: ollama-local-not-a-secret
+      LLM_MODEL: qwen2.5:1.5b
+      LLM_SCHEMA_MODE: strict
+      LLM_TIMEOUT_SEC: '75'
+      LLM_MAX_TOKENS: '400'
+      LLM_INPUT_USD_PER_M: '0'
+      LLM_OUTPUT_USD_PER_M: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Start local inference API
+        run: |
+          docker run -d --name leadflow-ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          docker exec leadflow-ollama ollama pull qwen2.5:1.5b
+      - name: Compare prompts with actual local model
+        run: python -m eval.run --mode llm --output eval/ollama-results
+      - name: Publish evaluation summary
+        run: cat eval/ollama-results/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ollama-llm-evaluation
+          path: eval/ollama-results/
